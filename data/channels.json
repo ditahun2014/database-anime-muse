@@ -1,0 +1,441 @@
+{
+  "_catatan": "Seed 23 channel dari user 2026-12-16; semua handle terverifikasi ada 2026-12-16 (channel_id+nama resmi terisi). Field *_guess dan owner sebagian masih dugaan, wajib diverifikasi manual.",
+  "channels": [
+    {
+      "slug": "muse-asia",
+      "handle": "@MuseAsia",
+      "url": "https://www.youtube.com/@MuseAsia",
+      "youtube_channel_id": "UCGbshtvS9t-8CW11W7TooQg",
+      "name": "Muse Asia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime"
+      ],
+      "languages_guess": [
+        "en",
+        "zh"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "muse-indonesia",
+      "handle": "@MuseIndonesia",
+      "url": "https://www.youtube.com/@MuseIndonesia",
+      "youtube_channel_id": "UCxxnxya_32jcKj4yN1_kD7A",
+      "name": "Muse Indonesia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "ani-one-asia",
+      "handle": "@AniOneAsia",
+      "url": "https://www.youtube.com/@AniOneAsia",
+      "youtube_channel_id": "UC0wNSTMWIL3qaorLx0jie6A",
+      "name": "Ani-One Asia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime"
+      ],
+      "languages_guess": [
+        "en",
+        "zh"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "ani-one-indonesia",
+      "handle": "@AniOneID",
+      "url": "https://www.youtube.com/@AniOneID",
+      "youtube_channel_id": "UCUn0hEbVJc273anl_0ozDMQ",
+      "name": "Ani-One Indonesia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "pops-anime-indonesia",
+      "handle": "@popsanimeindonesia",
+      "url": "https://www.youtube.com/@popsanimeindonesia",
+      "youtube_channel_id": "UCqX5I4e5iTpAt3tMYZJzZTQ",
+      "name": "POPS Anime Indonesia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime",
+        "kids"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "its-anime-jp",
+      "handle": "@ItsAnimeJP",
+      "url": "https://www.youtube.com/@ItsAnimeJP",
+      "youtube_channel_id": "UCsj_CYajUSQ2ca8bYCMan9g",
+      "name": "It's Anime powered by REMOW",
+      "owner": "REMOW (dari nama channel)",
+      "kind": null,
+      "focus_guess": [
+        "jp-anime"
+      ],
+      "languages_guess": [
+        "ja",
+        "en"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "tropics-anime-asia",
+      "handle": "@TropicsAnimeAsia",
+      "url": "https://www.youtube.com/@TropicsAnimeAsia",
+      "youtube_channel_id": "UCC-g5hWSvCbdB8HQQIA0_pg",
+      "name": "Tropics Anime Asia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime"
+      ],
+      "languages_guess": [
+        "en"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "aaj-animation",
+      "handle": "@aajanimationch",
+      "url": "https://www.youtube.com/@aajanimationch",
+      "youtube_channel_id": "UCBlzyMC0l8i32y89mLlvg8A",
+      "name": "AAJ Animation Ch.",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "id-animation",
+        "kids"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Playlist tab menunjukkan \"Song Series Animasi Indonesia\" -> animasi lokal Indonesia. Pemilik belum diverifikasi.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "tencent-video-animation",
+      "handle": "@TencentVideoAnimation",
+      "url": "https://www.youtube.com/@TencentVideoAnimation",
+      "youtube_channel_id": "UCdpiId0eJGnnIvfhpbJIM1w",
+      "name": "Tencent Video-ANIMATION - Get the WeTV APP",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "cn-donghua"
+      ],
+      "languages_guess": [
+        "zh",
+        "en"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "yuewen-animation-indonesia",
+      "handle": "@YuewenAnimationIndonesia-YAI",
+      "url": "https://www.youtube.com/@YuewenAnimationIndonesia-YAI",
+      "youtube_channel_id": "UCrcQMdsFqYpZOHDbm-fnNlw",
+      "name": "Yuewen Animation Indonesia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "cn-donghua"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "muse-id-dub-tv",
+      "handle": "@museiddubtv",
+      "url": "https://www.youtube.com/@museiddubtv",
+      "youtube_channel_id": "UCp7MA1u3CgxnfRC8b20oiXw",
+      "name": "Muse ID dub TV",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime",
+        "dub"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "muse-id-wonderland",
+      "handle": "@museidwonderland",
+      "url": "https://www.youtube.com/@museidwonderland",
+      "youtube_channel_id": "UCj2wJYXvCOmdZ0UW_OO5GWw",
+      "name": "Muse ID Wonderland",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "kids",
+        "unknown"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "gundam-info",
+      "handle": "@GundamInfo",
+      "url": "https://www.youtube.com/@GundamInfo",
+      "youtube_channel_id": "UCejtUitnpnf8Be-v5NuDSLw",
+      "name": "GUNDAM CHANNEL INTL",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime",
+        "franchise"
+      ],
+      "languages_guess": [
+        "ja",
+        "en"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "pokemon-indonesia",
+      "handle": "@PokemonIndonesiaOfficial",
+      "url": "https://www.youtube.com/@PokemonIndonesiaOfficial",
+      "youtube_channel_id": "UC87R_ehiyXitBgnUnti_nqA",
+      "name": "Pokémon Indonesia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime",
+        "kids",
+        "dub"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "anime-on-tms",
+      "handle": "@AnimeonTMSOfficialChannel",
+      "url": "https://www.youtube.com/@AnimeonTMSOfficialChannel",
+      "youtube_channel_id": "UCzGf0DdUJVrsbcWL3e_tK1Q",
+      "name": "Anime! on TMS Official Channel",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime"
+      ],
+      "languages_guess": [
+        "en",
+        "ja"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "atashinchi",
+      "handle": "@Atashinchi",
+      "url": "https://www.youtube.com/@Atashinchi",
+      "youtube_channel_id": "UCkwJXqFl-9VVvK9udYCFjMw",
+      "name": "[Anime] Atashin'chi Official Channel",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime",
+        "franchise"
+      ],
+      "languages_guess": [],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "made-by-bilibili",
+      "handle": "@MadeByBilibili",
+      "url": "https://www.youtube.com/@MadeByBilibili",
+      "youtube_channel_id": "UCQFyMGc6h30NMCd6HCk0ZPA",
+      "name": "Made By Bilibili - Chinese Donghua Animation",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "cn-donghua"
+      ],
+      "languages_guess": [
+        "zh",
+        "en"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "monsta",
+      "handle": "@Monsta",
+      "url": "https://www.youtube.com/@Monsta",
+      "youtube_channel_id": "UCfqDvjXc2jbAzaeqlIggkkg",
+      "name": "Monsta",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "my-animation",
+        "kids"
+      ],
+      "languages_guess": [
+        "ms",
+        "en",
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "anima-sea",
+      "handle": "@AnimaSEA",
+      "url": "https://www.youtube.com/@AnimaSEA",
+      "youtube_channel_id": "UCyTATeB0ejBMon59igN4tVw",
+      "name": "AnimaSEA - Monsta",
+      "owner": "Monsta (dari nama channel \"AnimaSEA - Monsta\")",
+      "kind": null,
+      "focus_guess": [
+        "my-animation",
+        "kids"
+      ],
+      "languages_guess": [],
+      "official_status": "handle-verified",
+      "notes": "Channel Monsta untuk Asia Tenggara (BoBoiBoy, Papa Pipi).",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "les-copaque",
+      "handle": "@lescopaque",
+      "url": "https://www.youtube.com/@lescopaque",
+      "youtube_channel_id": "UCR1c65UsjpaVgcLKa7eM1tg",
+      "name": "Les' Copaque Production",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "my-animation",
+        "kids"
+      ],
+      "languages_guess": [
+        "ms",
+        "id",
+        "en"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "chibi-maruko-chan-id",
+      "handle": "@chibimarukochanbahasaindonesia",
+      "url": "https://www.youtube.com/@chibimarukochanbahasaindonesia",
+      "youtube_channel_id": "UC60XwJDq4DYtJR8CkAEeHkQ",
+      "name": "CHIBI MARUKO-CHAN - Bahasa Indonesia",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "jp-anime",
+        "kids",
+        "dub"
+      ],
+      "languages_guess": [
+        "id"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "dinoster-en",
+      "handle": "@Dinoster_EN",
+      "url": "https://www.youtube.com/@Dinoster_EN",
+      "youtube_channel_id": "UCUxtuHej0rfiy1FJAKFG7TQ",
+      "name": "Quantum Heroes: Dinoster",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "kr-animation",
+        "kids"
+      ],
+      "languages_guess": [
+        "en"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    },
+    {
+      "slug": "dinoster-kr",
+      "handle": "@Dinoster_KR",
+      "url": "https://www.youtube.com/@Dinoster_KR",
+      "youtube_channel_id": "UC06ysHN2eORih_eq1kze7ew",
+      "name": "다이노스터: 공룡수호대",
+      "owner": null,
+      "kind": null,
+      "focus_guess": [
+        "kr-animation",
+        "kids"
+      ],
+      "languages_guess": [
+        "ko"
+      ],
+      "official_status": "handle-verified",
+      "notes": "Fokus/bahasa masih dugaan awal, wajib diverifikasi saat panen fase 0/1.",
+      "last_checked_at": "2026-12-16"
+    }
+  ]
+}
