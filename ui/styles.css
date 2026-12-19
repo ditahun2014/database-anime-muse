@@ -38,6 +38,9 @@ img{display:block}
   font-weight:500;font-size:15px;flex:none;user-select:none}
 .avatar-me{background:#7b1fa2;font-size:13px;width:32px;height:32px;margin:0 8px}
 .tb-search-mobile{display:none}
+.btn-search-back{display:none}
+html,body{overflow-x:clip}
+img{max-width:100%}
 
 #search-form{display:flex;width:min(732px,100%);margin-left:40px;position:relative}
 .search-box{flex:1;display:flex;align-items:center;background:var(--search-bg);
@@ -104,7 +107,7 @@ body.mini .side-item{flex-direction:column;gap:6px;width:64px;height:auto;margin
   gap:32px 16px;padding:24px 24px 48px}
 .card{min-width:0}
 .thumb{display:block;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--chip)}
-.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.8);color:#fff;
   font-size:12px;line-height:18px;font-weight:500;padding:3px 4px;border-radius:4px}
 .card-meta{display:flex;gap:12px;margin-top:12px;padding-right:24px}
@@ -131,7 +134,7 @@ body.mini .side-item{flex-direction:column;gap:6px;width:64px;height:auto;margin
 .shorts-row::-webkit-scrollbar{display:none}
 .short-card{min-width:0}
 .short-thumb{display:block;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:9/16;background:var(--chip)}
-.short-thumb img{width:100%;height:100%;object-fit:cover}
+.short-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .short-title{font-weight:500;font-size:16px;line-height:22px;margin-top:8px;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .short-sub{color:var(--muted);font-size:14px;line-height:20px;margin-top:2px}
@@ -181,7 +184,7 @@ body.mini .side-item{flex-direction:column;gap:6px;width:64px;height:auto;margin
 .related-card{display:flex;gap:8px;margin-bottom:12px;min-width:0}
 .related-thumb{position:relative;width:168px;height:94px;flex:none;border-radius:8px;
   overflow:hidden;background:var(--chip)}
-.related-thumb img{width:100%;height:100%;object-fit:cover}
+.related-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .related-text{min-width:0}
 .related-title{font-size:14px;font-weight:500;line-height:20px;margin-bottom:4px;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -219,9 +222,11 @@ body.mini .side-item{flex-direction:column;gap:6px;width:64px;height:auto;margin
 }
 @media (max-width:900px){
   :root{--topbar-h:48px}
-  #topbar{padding:0 4px 0 0}
+  #topbar{padding:0 8px 0 0;gap:4px}
   .logo{width:auto;padding:0 12px}
-  .avatar-me{margin:0 12px 0 4px}
+  .tb-right{gap:2px}
+  .icon-btn{width:44px;height:44px}
+  .avatar-me{margin:0 4px 0 6px}
   #sidebar{display:none}
   #main{margin-left:0!important}
   body.mini #main{margin-left:0!important}
@@ -229,19 +234,22 @@ body.mini .side-item{flex-direction:column;gap:6px;width:64px;height:auto;margin
   .tb-search-mobile{display:grid}
   .tb-right .icon-btn[href="#/channels"]{display:none}
   .tb-center{display:none}
-  body.searching .tb-center{display:flex;position:absolute;left:0;right:0;top:0;height:48px;z-index:65;background:#212121;align-items:center;padding:0 8px}
-  body.searching #search-form{margin-left:0}
-  body.searching .search-box{height:36px}
-  body.searching .search-btn{height:36px}
+  body.searching .tb-center{display:flex;position:absolute;left:0;right:0;top:0;height:48px;z-index:65;background:var(--bg2);align-items:center;gap:4px;padding:0 8px 0 4px}
+  body.searching .btn-search-back{display:grid}
+  body.searching #search-form{margin-left:0;flex:1;min-width:0}
+  body.searching .search-box{height:40px}
+  body.searching .search-btn{height:40px;width:48px}
   body.searching .tb-left,body.searching .tb-right{visibility:hidden}
-  #suggest{right:0}
-  #chips{height:48px;padding:0 12px}
-  .video-grid{grid-template-columns:1fr;gap:24px;padding:16px 0 40px}
-  .card-meta{padding:0 12px}
+  #suggest{left:0;right:0;top:52px}
+  #chips{height:48px;padding:0 12px;scroll-padding-left:12px;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .video-grid{grid-template-columns:1fr;gap:24px;padding:12px 0 40px}
+  .card-meta{padding:0 12px;gap:10px;margin-top:10px}
   .card-sub{font-size:12px;line-height:18px}
   .thumb{border-radius:0}
   .shorts-shelf{padding-left:12px}
-  .shorts-row{grid-auto-columns:150px}
+  .shorts-row{grid-auto-columns:min(150px,42vw);padding-right:12px}
   #home-head{padding:4px 12px 0}
   #channel-head{padding:0}
   .channel-banner{border-radius:0;aspect-ratio:auto;height:84px;min-height:0}
@@ -255,16 +263,22 @@ body.mini .side-item{flex-direction:column;gap:6px;width:64px;height:auto;margin
   #watch-side{padding:0 12px}
   .related-thumb{width:140px}
   #list-head{padding:18px 12px 0}
-  .shorts-grid{grid-template-columns:repeat(2,1fr);padding:16px 12px 40px}
-  .channel-grid{grid-template-columns:1fr 1fr;padding:16px 12px 40px}
-  #bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:56px;
+  .shorts-grid{grid-template-columns:repeat(2,1fr);gap:20px 10px;padding:16px 12px 40px}
+  .channel-grid{grid-template-columns:1fr 1fr;gap:12px;padding:16px 12px 40px}
+  .channel-card{padding:18px 10px}
+  .channel-card .avatar{width:64px;height:64px;font-size:26px}
+  .watch-row{gap:10px}
+  .watch-row .pill-group{overflow-x:auto;scrollbar-width:none}
+  .related-thumb{width:140px;height:79px}
+  #bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    height:calc(56px + env(safe-area-inset-bottom));
     background:var(--frosted);backdrop-filter:blur(24px);
     border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
   #bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
     font-size:11px;color:var(--text)}
   #bottom-nav a svg{width:24px;height:24px}
   #bottom-nav a.active{font-weight:700}
-  #main{padding-bottom:56px}
+  #main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   .watch-title{font-size:18px;line-height:24px}
 }
 @media (min-width:901px) and (max-width:1200px){

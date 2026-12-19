@@ -54,9 +54,8 @@ function avatarHTML(ch, cls = "") {
   const color = PALETTE[[...ch.slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PALETTE.length];
   return `<span class="avatar ${cls}" style="background:${color}" aria-hidden="true">${esc(init)}</span>`;
 }
-const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-const thumbSet = (id) =>
-  `https://i.ytimg.com/vi/${id}/mqdefault.jpg 320w, https://i.ytimg.com/vi/${id}/hqdefault.jpg 480w`;
+const thumb = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const thumbSet = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg 320w`;
 
 /* ---------- klasifikasi kasar (dari judul + durasi) ---------- */
 const EP_RE = /(episode|eps?\b|ep\.|#\s?\d|第\s?\d+\s?[話话回]|s\d+e\d+|season\s?\d)/i;
@@ -91,7 +90,7 @@ function cardHTML(i, pos = 99) {
   const prio = pos < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
   return `<article class="card">
     <a class="thumb" href="#/watch/${v[0]}" aria-label="${esc(v[2])}">
-      <img ${prio} decoding="async" width="480" height="270" src="${thumb(v[0])}"
+      <img ${prio} decoding="async" width="320" height="180" src="${thumb(v[0])}"
         srcset="${thumbSet(v[0])}" sizes="(max-width:900px) 100vw, 400px" alt="" onerror="this.style.opacity=0">
       ${v[3] != null ? `<span class="dur">${fmtDur(v[3])}</span>` : ""}
     </a>
@@ -455,10 +454,17 @@ $("#search-form").addEventListener("submit", (e) => {
   const q = input.value.trim();
   if (q) location.hash = "#/search?q=" + encodeURIComponent(q);
 });
+function closeSearch() {
+  document.body.classList.remove("searching");
+  suggest.hidden = true;
+  input.blur();
+}
 $("#btn-search-mobile").onclick = () => {
   document.body.classList.add("searching");
   setTimeout(() => input.focus(), 50);
 };
+$("#btn-search-back").onclick = closeSearch;
+input.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSearch(); });
 
 /* ---------- chips, menu, tema ---------- */
 $("#chips").addEventListener("click", (e) => {
