@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AnimeDB — Database Anime &amp; Animasi Resmi</title>
+<meta name="description" content="Jelajahi 81.491 video anime dan animasi dari 23 channel YouTube resmi, dengan tampilan seperti YouTube.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect width='28' height='20' rx='5' fill='%23ff0033'/%3E%3Cpath d='M11 5.5v9l8-4.5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@700&family=YouTube+Marquee:opsz,wdth,wght@9..72,25..125,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="tb-left">
+    <button class="icon-btn" id="btn-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="logo" href="#/" aria-label="AnimeDB beranda">
+      <span class="logo-play"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span>
+      <span class="logo-text">AnimeDB<sup>ID</sup></span>
+    </a>
+  </div>
+
+  <div class="tb-center" id="search-wrap">
+    <form id="search-form" role="search" autocomplete="off">
+      <div class="search-box">
+        <input id="search-input" type="text" placeholder="Telusuri" aria-label="Telusuri video">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Hapus pencarian" hidden>
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button class="search-btn" type="submit" aria-label="Telusuri">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div id="suggest" hidden></div>
+    </form>
+  </div>
+
+  <div class="tb-right">
+    <button class="icon-btn tb-search-mobile" id="btn-search-mobile" aria-label="Telusuri">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-theme" aria-label="Ganti tema terang/gelap"></button>
+    <a class="icon-btn" href="#/channels" aria-label="Semua channel">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
+    </a>
+    <span class="avatar avatar-me" title="Database animasi-db">DB</span>
+  </div>
+</header>
+
+<div id="shell">
+  <aside id="sidebar">
+    <nav class="side-nav" id="side-nav"></nav>
+    <div class="side-sep"></div>
+    <h3 class="side-title">Subscription</h3>
+    <nav class="side-nav" id="side-subs"></nav>
+    <div class="side-sep"></div>
+    <p class="side-foot" id="side-stats"></p>
+    <p class="side-foot dim">Video diputar lewat embed resmi YouTube. Data panen 16 Des 2026.</p>
+  </aside>
+
+  <main id="main">
+    <!-- Beranda / hasil filter / pencarian -->
+    <section id="view-home">
+      <div id="chips" role="tablist" aria-label="Filter kategori"></div>
+      <div id="home-head" hidden></div>
+      <div id="grid" class="video-grid"></div>
+      <div id="empty" hidden></div>
+      <div id="sentinel"></div>
+      <p id="grid-end" class="grid-end" hidden></p>
+    </section>
+
+    <!-- Halaman channel -->
+    <section id="view-channel" hidden>
+      <div id="channel-head"></div>
+      <div id="channel-tabs"></div>
+      <div id="channel-grid" class="video-grid"></div>
+      <div id="channel-sentinel"></div>
+    </section>
+
+    <!-- Halaman tonton -->
+    <section id="view-watch" hidden>
+      <div id="watch-layout">
+        <div id="watch-main"></div>
+        <aside id="watch-side">
+          <h3 class="watch-side-title">Berikutnya</h3>
+          <div id="related"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Shorts / Riwayat / Tersimpan / Daftar channel -->
+    <section id="view-list" hidden>
+      <div id="list-head"></div>
+      <div id="list-body"></div>
+      <div id="list-sentinel"></div>
+    </section>
+  </main>
+</div>
+
+<nav id="bottom-nav" aria-label="Navigasi bawah"></nav>
+<div id="toast" role="status" hidden></div>
+
+<script src="data-1.js"></script>
+<script src="data-2.js"></script>
+<script src="data-3.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

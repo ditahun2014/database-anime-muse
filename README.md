@@ -33,6 +33,7 @@ db/schema.sql        skema SQLite (master database)
 raw/                 hasil panen mentah per channel (JSONL, ikut di-commit sebagai data)
 scripts/             harvester + parser + exporter (Python, yt-dlp)
 exports/             JSON siap pakai untuk proyek lain
+ui/                  UI statis ala YouTube untuk menjelajahi database (lihat ui/README.md)
 docs/ROADMAP.md      tahapan pengerjaan
 ```
 
