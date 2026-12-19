@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AnimeDB — Database Anime &amp; Animasi Resmi</title>
 <meta name="description" content="Jelajahi 81.491 video anime dan animasi dari 23 channel YouTube resmi, dengan tampilan seperti YouTube.">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="canonical" href="https://database-anime-muse.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AnimeDB — Database Anime &amp; Animasi Resmi">
+<meta property="og:description" content="81.491 video anime dan animasi dari 23 channel YouTube resmi, ditonton lewat embed resmi.">
+<meta property="og:url" content="https://database-anime-muse.pages.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect width='28' height='20' rx='5' fill='%23ff0033'/%3E%3Cpath d='M11 5.5v9l8-4.5z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@700&family=YouTube+Marquee:opsz,wdth,wght@9..72,25..125,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=YouTube+Marquee:wdth,wght@25,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=YouTube+Marquee:wdth,wght@25,600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -65,6 +73,7 @@
   <main id="main">
     <!-- Beranda / hasil filter / pencarian -->
     <section id="view-home">
+      <h1 class="visually-hidden">AnimeDB — database anime dan animasi dari channel YouTube resmi</h1>
       <div id="chips" role="tablist" aria-label="Filter kategori"></div>
       <div id="home-head" hidden></div>
       <div id="grid" class="video-grid"></div>
@@ -105,8 +114,6 @@
 <div id="toast" role="status" hidden></div>
 
 <script src="data-1.js"></script>
-<script src="data-2.js"></script>
-<script src="data-3.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

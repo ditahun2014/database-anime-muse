@@ -3,8 +3,9 @@
    Data: data-1..3.js hasil scripts/build_ui_data.py dari raw/*.videos.jsonl.
    Video = [video_id, channel_index, title, duration_sec, view_count, pos] */
 const CHANNELS = window.__ANIMASI_CHANNELS__;
-const VIDEOS = window.__ANIMASI_DB_PARTS__.flat();
+const VIDEOS = window.__ANIMASI_DB_PARTS__.flat(); // shard 1 saja (6.000 video)
 const byId = new Map(VIDEOS.map((v, i) => [v[0], i]));
+let fullDataReady = false;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -54,6 +55,8 @@ function avatarHTML(ch, cls = "") {
   return `<span class="avatar ${cls}" style="background:${color}" aria-hidden="true">${esc(init)}</span>`;
 }
 const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const thumbSet = (id) =>
+  `https://i.ytimg.com/vi/${id}/mqdefault.jpg 320w, https://i.ytimg.com/vi/${id}/hqdefault.jpg 480w`;
 
 /* ---------- klasifikasi kasar (dari judul + durasi) ---------- */
 const EP_RE = /(episode|eps?\b|ep\.|#\s?\d|第\s?\d+\s?[話话回]|s\d+e\d+|season\s?\d)/i;
@@ -66,13 +69,14 @@ function kindOf(v) {
   if (EP_RE.test(v[2])) return "episode";
   return "lainnya";
 }
-const KINDS = VIDEOS.map(kindOf);
+const KINDS = [];
+function kindAt(i) { return KINDS[i] ?? (KINDS[i] = kindOf(VIDEOS[i])); }
 
 /* ---------- state ---------- */
 let chip = "semua";           // filter kategori di beranda
 let homeList = [];            // indeks video yang sedang ditampilkan
 let rendered = 0;             // sudah dirender berapa
-const PAGE = 48;
+const PAGE = 24;
 let listState = null;         // untuk view-list / channel (batch render generik)
 
 const CHIPS = [
@@ -82,11 +86,13 @@ const CHIPS = [
 ];
 
 /* ---------- kartu video ---------- */
-function cardHTML(i) {
+function cardHTML(i, pos = 99) {
   const v = VIDEOS[i], ch = CHANNELS[v[1]];
+  const prio = pos < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
   return `<article class="card">
     <a class="thumb" href="#/watch/${v[0]}" aria-label="${esc(v[2])}">
-      <img loading="lazy" src="${thumb(v[0])}" alt="" onerror="this.style.opacity=0">
+      <img ${prio} decoding="async" width="480" height="270" src="${thumb(v[0])}"
+        srcset="${thumbSet(v[0])}" sizes="(max-width:900px) 100vw, 400px" alt="" onerror="this.style.opacity=0">
       ${v[3] != null ? `<span class="dur">${fmtDur(v[3])}</span>` : ""}
     </a>
     <div class="card-meta">
@@ -101,14 +107,14 @@ function shortCardHTML(i) {
   const v = VIDEOS[i];
   return `<article class="short-card">
     <a class="short-thumb" href="#/watch/${v[0]}" aria-label="${esc(v[2])}">
-      <img loading="lazy" src="${thumb(v[0])}" alt="" onerror="this.style.opacity=0"></a>
+      <img loading="lazy" decoding="async" width="270" height="480" src="${thumb(v[0])}" alt="" onerror="this.style.opacity=0"></a>
     <a href="#/watch/${v[0]}"><h3 class="short-title">${esc(v[2])}</h3></a>
     <p class="short-sub">${fmtViews(v[4])}</p></article>`;
 }
 function relatedHTML(i) {
   const v = VIDEOS[i], ch = CHANNELS[v[1]];
   return `<a class="related-card" href="#/watch/${v[0]}">
-    <span class="related-thumb"><img loading="lazy" src="${thumb(v[0])}" alt="" onerror="this.style.opacity=0">
+    <span class="related-thumb"><img loading="lazy" decoding="async" width="168" height="94" src="${thumb(v[0])}" alt="" onerror="this.style.opacity=0">
     ${v[3] != null ? `<span class="dur">${fmtDur(v[3])}</span>` : ""}</span>
     <span class="related-text"><span class="related-title">${esc(v[2])}</span>
     <span class="related-sub">${esc(ch.name)}<br>${fmtViews(v[4])}</span></span></a>`;
@@ -119,7 +125,8 @@ function batchRender(container, list, renderItem, sentinel, onDone) {
   let n = 0;
   const step = () => {
     const slice = list.slice(n, n + PAGE);
-    container.insertAdjacentHTML("beforeend", slice.map(renderItem).join(""));
+    container.insertAdjacentHTML("beforeend",
+      slice.map((item, k) => renderItem(item, n + k)).join(""));
     n += slice.length;
     if (n >= list.length) { obs.disconnect(); onDone && onDone(); }
   };
@@ -138,7 +145,7 @@ function buildHomeList() {
   if (chip === "populer")
     return VIDEOS.map((_, i) => i).sort((a, b) => (VIDEOS[b][4] || 0) - (VIDEOS[a][4] || 0));
   if (chip === "panjang") return VIDEOS.map((_, i) => i).filter((i) => (VIDEOS[i][3] || 0) >= 1200);
-  return VIDEOS.map((_, i) => i).filter((i) => KINDS[i] === chip);
+  return VIDEOS.map((_, i) => i).filter((i) => kindAt(i) === chip);
 }
 function renderChips() {
   $("#chips").innerHTML = CHIPS.map(([k, label]) =>
@@ -148,7 +155,7 @@ function renderChips() {
 function shortsShelfHTML() {
   const shorts = [];
   for (let i = 0; i < VIDEOS.length && shorts.length < 16; i++)
-    if (KINDS[i] === "shorts" && (VIDEOS[i][4] || 0) > 50000) shorts.push(i);
+    if (kindAt(i) === "shorts" && (VIDEOS[i][4] || 0) > 50000) shorts.push(i);
   if (!shorts.length) return "";
   return `<div class="shorts-shelf">
     <div class="shorts-shelf-head">${I.shorts}<h2>Shorts</h2></div>
@@ -166,7 +173,7 @@ function showHome(list, headHTML = "") {
   const grid = $("#grid"); grid.innerHTML = "";
   $("#grid-end").hidden = true;
   let first = true;
-  activeObs.push(batchRender(grid, list, (i) => cardHTML(i), $("#sentinel"), () => {
+  activeObs.push(batchRender(grid, list, cardHTML, $("#sentinel"), () => {
     const end = $("#grid-end");
     end.hidden = false;
     end.textContent = list.length > PAGE
@@ -186,12 +193,14 @@ function showHome(list, headHTML = "") {
 function searchVideos(q) {
   const needle = q.trim().toLowerCase();
   if (!needle) return [];
+  const wordRe = new RegExp("(^|[^\\p{L}\\p{N}])" +
+    needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "u");
   const scored = [];
   for (let i = 0; i < VIDEOS.length; i++) {
     const t = VIDEOS[i][2].toLowerCase();
     let score = -1;
     if (t.startsWith(needle)) score = 0;
-    else if (new RegExp("(^|[^\\p{L}\\p{N}])" + needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "u").test(t)) score = 1;
+    else if (wordRe.test(t)) score = 1;
     else if (t.includes(needle)) score = 2;
     else if (CHANNELS[VIDEOS[i][1]].name.toLowerCase().includes(needle)) score = 3;
     if (score >= 0) scored.push([score, -(VIDEOS[i][4] || 0), i]);
@@ -330,7 +339,7 @@ function showList(kind) {
   const head = $("#list-head"), body = $("#list-body");
   body.innerHTML = "";
   if (kind === "shorts") {
-    const list = VIDEOS.map((_, i) => i).filter((i) => KINDS[i] === "shorts")
+    const list = VIDEOS.map((_, i) => i).filter((i) => kindAt(i) === "shorts")
       .sort((a, b) => (VIDEOS[b][4] || 0) - (VIDEOS[a][4] || 0));
     head.innerHTML = `<h1>${I.shorts}Shorts</h1><p>${fmtCount(list.length)} video pendek dari semua channel, diurutkan dari yang terpopuler.</p>`;
     body.className = "shorts-grid";
@@ -471,3 +480,33 @@ applyTheme(store.get("theme", "dark"));
 
 window.addEventListener("hashchange", router);
 router();
+
+/* Shard 2-4 (75.491 video sisanya) dimuat belakangan supaya beranda
+   tampil cepat; setelah lengkap, tampilan yang sedang dibuka disegarkan
+   kalau pengguna belum scroll jauh. */
+function loadRestData() {
+  const parts = ["data-2.js", "data-3.js", "data-4.js"];
+  let idx = 0;
+  const next = () => {
+    if (idx >= parts.length) {
+      fullDataReady = true;
+      const y = window.scrollY;
+      const hash = location.hash || "#/";
+      if (hash !== "#/" || y < 1500) { router(); window.scrollTo(0, y); }
+      return;
+    }
+    const sc = document.createElement("script");
+    sc.src = parts[idx++];
+    sc.onload = () => {
+      const fresh = window.__ANIMASI_DB_PARTS__.pop();
+      const base = VIDEOS.length;
+      fresh.forEach((v, k) => { VIDEOS.push(v); byId.set(v[0], base + k); });
+      next();
+    };
+    sc.onerror = next;
+    document.body.appendChild(sc);
+  };
+  next();
+}
+if ("requestIdleCallback" in window) requestIdleCallback(loadRestData, { timeout: 2500 });
+else setTimeout(loadRestData, 600);

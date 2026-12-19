@@ -34,8 +34,9 @@ Statis murni, tanpa build:
 
 - Lokal: buka `index.html` langsung, atau `python3 -m http.server` di folder ini.
 - Cloudflare Pages: root directory `ui`, tanpa build command.
-  `data-1.js` s.d. `data-3.js` total 8,7 MB (ter-shard karena satu
-  file ditolak GitHub HTTP 413 saat push) berisi seluruh katalog.
+  `data-1.js` (6.000 video pertama, untuk render awal) lalu
+  `data-2.js` s.d. `data-4.js` dimuat belakangan; total 8,7 MB
+  (ter-shard karena satu file ditolak GitHub HTTP 413 saat push).
 
 ## Regenerasi data
 
@@ -46,4 +47,4 @@ python3 scripts/build_ui_data.py
 ```
 
 Script itu membaca `raw/*.videos.jsonl` + `data/channels.json` dan
-menulis ulang `ui/data-1.js` s.d. `data-3.js`.
+menulis ulang `ui/data-1.js` s.d. `data-4.js`.

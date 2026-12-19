@@ -7,7 +7,8 @@ pos = urutan di channel-nya (0 = paling baru menurut urutan panen).
 Urutan array global = round-robin antar channel (pos kecil dulu) supaya
 beranda UI tercampur seperti feed, bukan blok satu channel.
 
-Data dipecah jadi shard ~2,9 MB per file: satu file 8,7 MB ditolak
+Shard pertama kecil (6.000 video) agar beranda cepat tampil;
+sisanya shard ~2,7 MB yang dimuat belakangan. Satu file 8,7 MB ditolak
 GitHub dengan HTTP 413 saat push (terverifikasi 2026-12-19), dan shard
 juga lebih ringan dimuat browser secara paralel.
 """
@@ -16,7 +17,8 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHARDS = 3
+FIRST_SHARD = 6000  # cukup untuk beranda awal; sisanya dimuat belakangan oleh app.js
+REST_SHARDS = 3
 
 channels = json.loads((ROOT / "data/channels.json").read_text())["channels"]
 per_channel = []
@@ -48,9 +50,11 @@ ui.mkdir(exist_ok=True)
 for old in ui.glob("data*.js"):
     old.unlink()
 
-per_shard = math.ceil(len(videos) / SHARDS)
-for i in range(SHARDS):
-    chunk = videos[i * per_shard:(i + 1) * per_shard]
+rest = videos[FIRST_SHARD:]
+per_shard = math.ceil(len(rest) / REST_SHARDS)
+chunks = [videos[:FIRST_SHARD]] + [rest[i * per_shard:(i + 1) * per_shard]
+                                   for i in range(REST_SHARDS)]
+for i, chunk in enumerate(chunks):
     payload = json.dumps(chunk, ensure_ascii=False, separators=(",", ":"))
     head = ""
     if i == 0:

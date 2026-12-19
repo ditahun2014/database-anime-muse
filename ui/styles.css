@@ -13,7 +13,8 @@ html[data-theme="light"]{
   --inverted:#0f0f0f; --frosted:rgba(255,255,255,.9);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scrollbar-color:#4d4d4d transparent}
+html{scrollbar-color:#4d4d4d transparent;scrollbar-gutter:stable}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{background:var(--bg);color:var(--text);font-family:Roboto,Arial,sans-serif;font-size:14px;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -31,7 +32,7 @@ img{display:block}
 .icon-btn svg{width:24px;height:24px}
 .logo{display:flex;align-items:center;gap:5px;width:129px;padding:18px 14px 18px 16px;box-sizing:border-box;flex:none}
 .logo-play svg{width:30px;height:21px;display:block}
-.logo-text{font-family:"Roboto Condensed",Roboto,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.5px}
+.logo-text{font-family:"YouTube Marquee",Roboto,sans-serif;font-variation-settings:"wdth" 25;font-weight:600;font-size:20px;letter-spacing:-.5px}
 .logo-text sup{font-size:10px;color:var(--muted);margin-left:2px;font-weight:400;letter-spacing:0}
 .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;
   font-weight:500;font-size:15px;flex:none;user-select:none}
