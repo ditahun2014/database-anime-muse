@@ -382,6 +382,11 @@ function renderNav(route) {
 function showView(name) {
   for (const v of ["home", "channel", "watch", "list"])
     $("#view-" + v).hidden = v !== name;
+  // tinggalkan halaman tonton = matikan player, jangan main di latar
+  if (name !== "watch") {
+    const frame = $("#watch-main iframe");
+    if (frame) frame.remove();
+  }
 }
 function router() {
   const hash = location.hash || "#/";
@@ -498,7 +503,9 @@ function loadRestData() {
       fullDataReady = true;
       const y = window.scrollY;
       const hash = location.hash || "#/";
-      if (hash !== "#/" || y < 1500) { router(); window.scrollTo(0, y); }
+      // jangan segarkan tampilan saat pengguna sedang mengetik pencarian
+      if (!document.body.classList.contains("searching") &&
+          (hash !== "#/" || y < 1500)) { router(); window.scrollTo(0, y); }
       return;
     }
     const sc = document.createElement("script");
