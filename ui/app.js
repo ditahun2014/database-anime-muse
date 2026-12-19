@@ -279,12 +279,14 @@ function showWatch(id) {
         </div>
         <button class="btn-sub ${subs.has(ch.slug) ? "subbed" : ""}" data-sub="${ch.slug}">
           ${subs.has(ch.slug) ? "Disubscribe" : "Subscribe"}</button>
-        <div class="pill-group">
-          <button class="pill ${liked.has(id) ? "on" : ""}" id="btn-like">${I.like}Suka</button>
-          <span class="pill-sep"></span>
-          <button class="pill" id="btn-save">${I.bookmark}${saved.has(id) ? "Tersimpan" : "Simpan"}</button>
+        <div class="watch-actions">
+          <div class="pill-group">
+            <button class="pill ${liked.has(id) ? "on" : ""}" id="btn-like">${I.like}Suka</button>
+            <span class="pill-sep"></span>
+            <button class="pill" id="btn-save">${I.bookmark}${saved.has(id) ? "Tersimpan" : "Simpan"}</button>
+          </div>
+          <div class="pill-group"><button class="pill" id="btn-share">${I.share}Bagikan</button></div>
         </div>
-        <div class="pill-group"><button class="pill" id="btn-share">${I.share}Bagikan</button></div>
       </div>
       <div class="watch-desc">
         <span class="desc-stats">${fmtViews(v[4])}${v[3] != null ? " · durasi " + fmtDur(v[3]) : ""}</span>
@@ -372,8 +374,8 @@ const NAV = [
 function renderNav(route) {
   $("#side-nav").innerHTML = NAV.map(([href, label, icon]) =>
     `<a class="side-item ${route === href ? "active" : ""}" href="${href}">${icon}<span class="side-label">${label}</span></a>`).join("");
-  $("#bottom-nav").innerHTML = NAV.slice(0, 4).map(([href, label, icon]) =>
-    `<a class="${route === href ? "active" : ""}" href="${href}">${icon}<span>${label}</span></a>`).join("");
+  $("#bottom-nav").innerHTML = NAV.map(([href, label, icon]) =>
+    `<a class="${route === href ? "active" : ""}" href="${href}">${icon}<span>${label === "Tonton nanti" ? "Simpanan" : label}</span></a>`).join("");
   $("#side-subs").innerHTML = CHANNELS.map((ch) =>
     `<a class="side-item" href="#/channel/${ch.slug}">${avatarHTML(ch)}<span class="side-label">${esc(ch.name)}</span></a>`).join("");
   $("#side-stats").textContent =
@@ -496,7 +498,7 @@ router();
    tampil cepat; setelah lengkap, tampilan yang sedang dibuka disegarkan
    kalau pengguna belum scroll jauh. */
 function loadRestData() {
-  const parts = ["data-2.js", "data-3.js", "data-4.js"];
+  const parts = ["data-2.js?v=20261219d", "data-3.js?v=20261219d", "data-4.js?v=20261219d"];
   let idx = 0;
   const next = () => {
     if (idx >= parts.length) {
@@ -521,5 +523,12 @@ function loadRestData() {
   };
   next();
 }
-if ("requestIdleCallback" in window) requestIdleCallback(loadRestData, { timeout: 2500 });
-else setTimeout(loadRestData, 600);
+let restStarted = false;
+function startRestData() { if (!restStarted) { restStarted = true; loadRestData(); } }
+for (const ev of ["pointerdown", "keydown", "touchstart"])
+  window.addEventListener(ev, startRestData, { once: true, passive: true });
+window.addEventListener("load", () => {
+  if ("requestIdleCallback" in window)
+    requestIdleCallback(startRestData, { timeout: 4000 });
+  else setTimeout(startRestData, 2500);
+});

@@ -48,3 +48,10 @@ python3 scripts/build_ui_data.py
 
 Script itu membaca `raw/*.videos.jsonl` + `data/channels.json` dan
 menulis ulang `ui/data-1.js` s.d. `data-4.js`.
+
+
+Catatan versi aset: `index.html` memuat `styles.css`, `app.js`, dan
+`data-*.js` dengan query `?v=...` dan header cache immutable 1 tahun
+(`_headers`). Setiap mengubah file-file itu (termasuk regenerasi data),
+naikkan nilai `v=` di `index.html` dan daftar shard di `app.js`, kalau
+tidak browser pengunjung memakai versi lama dari cache.
